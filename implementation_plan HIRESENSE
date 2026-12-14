@@ -1,0 +1,171 @@
+# Professional Improvements to HireSense AI
+
+A thorough code and UX audit of the entire HireSense AI project with targeted corrections. No redesign, no new features, no architectural changes — only professional polish.
+
+## User Review Required
+
+> [!IMPORTANT]
+> This plan makes **zero** architectural, routing, or feature changes. Every edit is a targeted correction or professional polish to existing code.
+
+## Proposed Changes
+
+### 1. Dead Code & Unused Files Cleanup
+
+#### [MODIFY] [App.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/App.tsx)
+- Replace all `(TODO)` placeholder routes with professional "Coming Soon" placeholder content instead of raw `(TODO)` text.
+  - `/forgot-password` → "Password reset is coming soon. Please contact support."
+  - `/resources-hub` → "Resources Hub — Coming Soon"
+  - `/settings` → "Settings — Coming Soon"
+  - `/notifications` → "Notifications — Coming Soon"
+  - `/admin` → "Admin Dashboard — Coming Soon"
+  - `/recruiter` → "Recruiter Dashboard — Coming Soon"
+
+#### [DELETE] Dead Vite boilerplate files — These are leftover from the Vite template and are not used by the React app:
+- [main.ts](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/main.ts) — Vanilla JS Vite starter (not used; `main.tsx` is the actual entry)
+- [counter.ts](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/counter.ts) — Vite counter demo
+- [style.css](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/style.css) — Vanilla CSS for the Vite starter template
+
+---
+
+### 2. Text, Grammar & Wording Fixes
+
+#### [MODIFY] [LandingPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/LandingPage.tsx)
+- Fix import ordering: `Briefcase` is imported on line 33 after being used on line 11. Move it to the top import block.
+- Footer: Change `© 2025` → `© 2026` (current year).
+- Fix the `Particle` component — `Math.random()` in initial positions causes it to recompute on every render. Move random values to `useMemo` or extract as constants.
+
+#### [MODIFY] [LoginPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/LoginPage.tsx)
+- No grammar issues. Code is clean.
+
+#### [MODIFY] [RegisterPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/RegisterPage.tsx)
+- No grammar issues. Code is clean.
+
+#### [MODIFY] [DashboardPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/DashboardPage.tsx)
+- Change `"Keep going!"` change text to `"+5h this month"` for consistency with other stat card change values.
+
+#### [MODIFY] [CommunicationPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/CommunicationPage.tsx)
+- Change `"AI Teacher says:"` → `"AI Coach says:"` for consistency with page title "AI Communication Coach".
+- Change `"AI Teacher Lessons"` → `"Communication Lessons"` for professionalism.
+- Change `"Generate new prompt"` → `"New Practice Prompt"` for clarity.
+- Change `"Click to start speaking"` → `"Tap the microphone to begin"` for better UX.
+- Replace basic/repetitive prompts with professional, campus-placement-suitable communication practice prompts.
+
+#### [MODIFY] [CodingPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/CodingPage.tsx)
+- Fix unused import: `Filter` from lucide-react (imported but never used).
+- Fix unused import: `useEffect, useRef` only used conditionally — keep but verify.
+
+#### [MODIFY] [ChatPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/ChatPage.tsx)
+- Fix unused import: `ChevronDown` (imported but never used).
+
+#### [MODIFY] [Sidebar.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/components/layout/Sidebar.tsx)
+- Fix unused import: `Bell` (imported but never used).
+
+#### [MODIFY] [Topbar.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/components/layout/Topbar.tsx)
+- Language dropdown shows `EN/ES/FR` but the app only supports `en` and `ta` (Tamil) per the types. Fix dropdown options to match actual supported languages: `EN` and `தமிழ்`.
+
+---
+
+### 3. Interview & Communication Questions — Professional Upgrade
+
+#### [MODIFY] [mockData.ts](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/lib/mockData.ts)
+Replace the simulated interview questions with realistic, professional, campus-placement-grade questions suitable for software engineering interviews:
+
+**SDE (Software Developer)**:
+Replace generic 5 questions with 8 diverse, professional questions covering DSA, System Design, OOP, OS, DBMS, and behavioral — the standard mix for campus placements.
+
+**Frontend Developer**:
+Replace with 8 professional questions covering React internals, browser APIs, performance, TypeScript, accessibility, and practical scenarios.
+
+**HR Round**:
+Replace with 8 realistic HR/behavioral questions frequently asked in campus placements — covering situational judgment, teamwork, career goals, salary expectations, and STAR-method scenarios.
+
+**Add missing role question sets** for: `backend`, `ai_ml`, `data_analyst`, `java_dev`, `python_dev`, `marketing` — so all `mockJobRoles` have corresponding question banks.
+
+#### [MODIFY] [CommunicationPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/CommunicationPage.tsx)
+Replace the single hardcoded speaking prompt and basic AI lesson content with a pool of professional communication prompts and richer lesson content suitable for interview preparation.
+
+---
+
+### 4. Accessibility Fixes
+
+#### [MODIFY] [index.html](file:///c:/Users/ELCOT/Desktop/interview/frontend/index.html)
+- Add `<meta name="description">` tag for SEO.
+
+#### [MODIFY] [index.css](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/index.css)
+- Add `:focus-visible` styles to `.btn-primary`, `.btn-secondary`, `.input-field`, and `.sidebar-link` for keyboard navigation accessibility.
+
+#### [MODIFY] [InterviewPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/InterviewPage.tsx)
+- Add `aria-label` attributes to recording and camera toggle buttons.
+- Add proper `role` and `aria-*` attributes to the timer component.
+
+#### Across all pages:
+- Ensure all `<button>` elements that only contain an icon have `aria-label` attributes.
+
+---
+
+### 5. UI/UX Consistency & Spacing Fixes
+
+#### [MODIFY] [DashboardLayout.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/components/layout/DashboardLayout.tsx)
+- Add responsive handling: on mobile (`md` breakpoint and below), the sidebar should collapse automatically and the margin should be 0 instead of 72px.
+
+#### [MODIFY] [InterviewPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/InterviewPage.tsx)
+- `webcamRef` and `timerRef` — use proper TypeScript types instead of `any`: `useRef<Webcam>(null)` and `useRef<ReturnType<typeof setInterval> | null>(null)`.
+
+#### [MODIFY] [CodingPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/CodingPage.tsx)
+- Fix `timerRef` type from `any` to proper TypeScript type.
+
+#### [MODIFY] [stores/index.ts](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/stores/index.ts)
+- `get` parameter in `useAuthStore` is declared but the `get` function is only used once. This is fine; no change needed.
+
+---
+
+### 6. Responsiveness Improvements
+
+#### [MODIFY] [LandingPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/LandingPage.tsx)
+- Hero dashboard preview grid: Change from `grid-cols-4` to `grid-cols-2 sm:grid-cols-4` so it doesn't break on narrow screens.
+- Fix navbar: add mobile hamburger behavior (hide nav links, show them in a dropdown on mobile).
+
+#### [MODIFY] [DashboardLayout.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/components/layout/DashboardLayout.tsx)
+- On screens below `md` breakpoint, set margin-left to 0 and make sidebar an overlay.
+
+#### [MODIFY] [CodingPage.tsx](file:///c:/Users/ELCOT/Desktop/interview/frontend/src/pages/CodingPage.tsx)
+- The editor view (`flex gap-4 w-full h-full`) — on mobile, the side-by-side layout breaks. Add responsive stack behavior.
+
+---
+
+### 7. Code Readability & Best Practices
+
+#### Across files:
+- Replace `any` types in `activityIcons` and `activityColors` records with proper types.
+- Replace `icon: any` in `StatCard` props with `icon: React.ComponentType<{ size?: number; style?: React.CSSProperties }>`.
+- Replace `useRef<any>` with properly typed refs.
+- Remove empty className concatenations like `className={`...${isCompleted ? '' : ''}`}` in RoadmapPage.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- `npm run build` — ensure TypeScript compiles with zero errors after all changes.
+
+### Manual Verification
+- Visual inspection of all pages to confirm spacing, alignment, and text improvements.
+- Keyboard navigation test on login, register, and interview pages.
+- Mobile responsiveness check on all pages.
+
+---
+
+## Summary of Changes (No New Features)
+
+| Category | Count | Nature |
+|---|---|---|
+| Dead code removal | 3 files deleted | Boilerplate cleanup |
+| TODO placeholders | 6 routes | Replaced with professional "Coming Soon" |
+| Grammar/wording | ~15 fixes | Text polish across pages |
+| Interview questions | 9 role sets | Professional campus placement questions |
+| Communication prompts | 3+ items | Realistic speaking prompts |
+| Accessibility | ~10 fixes | ARIA labels, focus styles, meta tags |
+| Unused imports | 4 removed | Clean imports |
+| TypeScript types | ~6 fixes | Replace `any` with proper types |
+| Responsiveness | 4 fixes | Mobile layout improvements |
+| Copyright year | 1 fix | 2025 → 2026 |

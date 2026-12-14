@@ -1,0 +1,79 @@
+# HireSense AI — Project Report
+
+## Overview
+**HireSense AI** is a comprehensive, AI-powered placement preparation platform designed specifically for students and job seekers. It acts as a virtual career mentor, providing tools to practice technical skills, improve communication, analyze resumes, and prepare for interviews using artificial intelligence. 
+
+The application is built with a modern, glassmorphism-inspired UI that feels premium and engaging, using dynamic animations to keep users motivated throughout their preparation journey.
+
+---
+
+## Core Features
+
+### 1. 🎤 AI Interview Practice
+Simulates real-world interviews (Technical, HR, or Company-specific).
+- Users select a role (e.g., SDE, Frontend, Data Analyst) and difficulty.
+- The AI asks professional, campus-placement-grade questions.
+- Uses **React Webcam** and microphone integration for a realistic environment.
+- Tracks performance and provides feedback.
+
+### 2. 💻 Coding Arena
+An integrated development environment (IDE) for practicing data structures and algorithms.
+- Powered by **Monaco Editor** (the same editor powering VS Code).
+- Features syntax highlighting, multiple language support, and a built-in timer.
+- Users can run code, see output, and get AI-driven hints when stuck.
+
+### 3. 🗣️ Communication Coach
+Designed to improve spoken English and professional articulation.
+- Provides practical prompts (e.g., STAR method behavioral questions).
+- Records audio and simulates real-time transcription to analyze filler words ("um", "like") and provide actionable feedback.
+
+### 4. 📄 Resume Analyzer & Job Fit
+- Users can upload their resumes for AI analysis.
+- Extracts key skills and compares them against target job descriptions.
+- Calculates an **ATS (Applicant Tracking System) Score** and suggests improvements.
+
+### 5. 🗺️ Personalized Roadmaps & Analytics
+- Generates week-by-week learning roadmaps tailored to the user's target role.
+- Tracks progress across all modules.
+- Visualizes performance data (interviews completed, coding time, skill radar) using beautiful interactive charts.
+
+---
+
+## Technology Stack
+
+The project uses a modern **Client-Server Architecture** separating the user interface from the business logic and AI processing.
+
+### Frontend (Client)
+Built for extreme performance, strong typing, and beautiful UI/UX.
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite (Extremely fast HMR and optimized builds)
+- **Styling**: Tailwind CSS combined with custom Vanilla CSS variables for a deep, neon-accented glassmorphism aesthetic.
+- **State Management**: Zustand (Lightweight, hook-based global state)
+- **Routing**: React Router DOM v6
+- **Animations**: Framer Motion (Used for page transitions, floating particles, and micro-interactions)
+- **Icons**: Lucide React
+- **Data Visualization**: Recharts (for radar charts and progress graphs)
+- **Code Editor**: `@monaco-editor/react`
+- **Hardware Integration**: `react-webcam` and Web Speech API.
+
+### Backend (Server)
+A robust REST API designed to handle AI orchestration, file parsing, and user data.
+- **Runtime**: Node.js
+- **Framework**: Express.js with TypeScript
+- **Database**: PostgreSQL (relational database for users, stats, and history)
+- **Database Driver**: `pg` (node-postgres)
+- **AI Integration**: `@google/generative-ai` (Google Gemini API for all AI mentoring, feedback, and text generation)
+- **Authentication**: JWT (JSON Web Tokens) & bcryptjs (password hashing)
+- **Validation**: Zod (for strict request body parsing)
+- **File Handling**: Multer (for handling resume uploads)
+- **PDF Parsing**: `pdfjs-dist` (Extracting text from uploaded resumes for the AI to analyze)
+
+---
+
+## Architecture Flow
+
+1. **User Interaction**: The user interacts with the React frontend, which maintains local state using Zustand.
+2. **API Requests**: The frontend makes asynchronous REST calls to the Express backend.
+3. **AI Processing**: For tasks like Interview grading or Resume analysis, the Express backend formats the user's data into a strict prompt and sends it to the **Google Gemini API**.
+4. **Data Persistence**: User progress, mock interview history, and analytics are saved to the **PostgreSQL** database.
+5. **Response**: The backend formats the AI's response or database results and sends them back to the frontend, which animates the new data into view using Framer Motion.
